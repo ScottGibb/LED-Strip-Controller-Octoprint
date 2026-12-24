@@ -4,8 +4,11 @@ A Simple IP Script for controlling the Server Rack LED Controller, This is used 
 
 # Imports
 import argparse
-import socket
+import json
 import logging
+import socket
+import sys
+from pathlib import Path
 
 # Communications Import
 from Communications.Types import Channel, Colour
@@ -17,6 +20,7 @@ logger = logging.getLogger(__name__)
 
 # Script Arguments
 parser = argparse.ArgumentParser(description='A Simple IP Script for controlling the Server Rack LED Controller')
+parser.add_argument("--version", action="store_true", help="Show prepared Git information and exit")
 parser.add_argument("--on", action="store_true", help="Turns the Led on")
 parser.add_argument("--off", action="store_true", help="Turns the Led off")
 
@@ -65,11 +69,37 @@ def send_control_message(message: bytearray) -> None:
         communicator.close()
         logger.debug("Socket Closed")
 
+
+def version_info() -> str:
+    path = Path(__file__).with_name("git-info.json")
+    unavailable = "Git metadata unavailable"
+    try:
+        if path.is_symlink() or not path.is_file() or path.stat().st_size > 4096:
+            return unavailable
+        with path.open(encoding="utf-8") as stamp:
+            info = json.load(stamp)
+        fields = [info[key] for key in ("release", "description", "sha", "date", "author")]
+    except (OSError, ValueError, KeyError, TypeError, RecursionError):
+        return unavailable
+
+    if not all(isinstance(v, str) and v.strip() and v.isprintable() for v in fields):
+        return unavailable
+    labels = ("Release", "Git", "Commit", "Date", "Author")
+    return "\n".join(f"{label}: {value}" for label, value in zip(labels, fields))
+
+
 def main() -> None:
     """
     Main Execution
     """
     args = parser.parse_args()
+
+    if args.version:
+        print(version_info())
+        return
+
+    if sys.stderr.isatty():
+        logger.info(version_info())
 
     if args.on:
         turn_lights_on()
