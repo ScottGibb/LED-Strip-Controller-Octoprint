@@ -7,3 +7,7 @@ authors = [
     { name = "Scott Gibb", email = "scott.gibb@yahoo.com" }   ]
 readme = "README.md"
 license = { file = "LICENSE" }
+dependencies = ["commitment-info"]
+
+[tool.uv.sources]
+commitment-info = { path = "vendor/commitment-info" }

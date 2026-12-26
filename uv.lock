@@ -3,6 +3,20 @@ revision = 5
 requires-python = ">=3.12"
 
 [[package]]
+name = "commitment-info"
+version = "0.1.0"
+source = { directory = "vendor/commitment-info" }
+
+[package.metadata]
+requires-dist = [{ name = "tomli", marker = "python_full_version < '3.11'", specifier = ">=2" }]
+
+[[package]]
 name = "octoprint-led-strip-controller-scripts"
 version = "0.2.0"
 source = { virtual = "." }
+dependencies = [
+    { name = "commitment-info" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "commitment-info", directory = "vendor/commitment-info" }]

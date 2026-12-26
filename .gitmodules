@@ -1,0 +1,4 @@
+[submodule "vendor/commitment-info"]
+	path = vendor/commitment-info
+	url = https://github.com/ScottGibb/commitment-info.git
+	branch = main
