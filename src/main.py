@@ -4,8 +4,12 @@ A Simple IP Script for controlling the Server Rack LED Controller, This is used 
 
 # Imports
 import argparse
-import socket
 import logging
+import socket
+import sys
+from pathlib import Path
+
+from commitment_info import get_metadata
 
 # Communications Import
 from Communications.Types import Channel, Colour
@@ -17,6 +21,7 @@ logger = logging.getLogger(__name__)
 
 # Script Arguments
 parser = argparse.ArgumentParser(description='A Simple IP Script for controlling the Server Rack LED Controller')
+parser.add_argument("--version", action="store_true", help="Show Git information and exit")
 parser.add_argument("--on", action="store_true", help="Turns the Led on")
 parser.add_argument("--off", action="store_true", help="Turns the Led off")
 
@@ -65,11 +70,26 @@ def send_control_message(message: bytearray) -> None:
         communicator.close()
         logger.debug("Socket Closed")
 
+
+def version_info() -> str:
+    try:
+        return str(get_metadata(Path(__file__).resolve().parents[1]))
+    except (OSError, RuntimeError, ValueError) as error:
+        raise SystemExit(str(error)) from error
+
+
 def main() -> None:
     """
     Main Execution
     """
     args = parser.parse_args()
+
+    if args.version:
+        print(version_info())
+        return
+
+    if sys.stderr.isatty():
+        logger.info(version_info())
 
     if args.on:
         turn_lights_on()
