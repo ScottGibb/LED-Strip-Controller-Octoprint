@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/ScottGibb/LED-Strip-Controller-Octoprint/compare/v0.2.0...v0.3.0) (2026-12-26)
+
+
+### Features
+
+* report the installed OctoPrint controller revision from Git ([1c00b4c](https://github.com/ScottGibb/LED-Strip-Controller-Octoprint/commit/1c00b4c776b52f7d6d013662286d555434085089))
+
 ## [0.2.0](https://github.com/ScottGibb/LED-Strip-Controller-Octoprint/compare/v0.1.0...v0.2.0) (2025-12-15)
 
 ### Features
