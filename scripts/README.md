@@ -1,7 +1,16 @@
-# Important Notes
+# Octolapse light controls
 
-In order for these files to work with Octoprint they will need execute permissions, I personally use the following command as it's a self-contained Pi for solely running Octoprint. This command will need to be run inside the scripts folder.
+Install Python 3.12+ and uv, then run `uv sync --locked` from the project
+root as the service user. Configure Octolapse with the absolute paths to
+`TurnOnLights.sh` and `TurnOffLights.sh`. Both scripts are executable in Git.
 
-```bash
-    chmod 777 Turn**.sh
+Each script runs `uv` from the project root, even when Octolapse starts it
+elsewhere. The service must be able to find `uv` on its `PATH`.
+
+The wrappers suppress controller errors so a lighting failure does not interrupt
+the timelapse. To check the environment without switching the lights, run the
+following command from the project root as the service user.
+
+```sh
+uv run --locked --offline src/main.py --help
 ```
